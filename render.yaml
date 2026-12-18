@@ -1,0 +1,46 @@
+# Render Blueprint — HOPE Pharma website
+# Deploy: Render Dashboard -> New + -> Blueprint -> pick this repo.
+# Render reads this file and creates everything below automatically.
+# It does NOT touch your existing warehouse website service.
+
+databases:
+  - name: hope-pharma-db
+    plan: basic-256mb
+    region: frankfurt # closest Render region to the UAE
+
+services:
+  - type: web
+    name: hope-pharma
+    runtime: node
+    region: frankfurt
+    plan: starter # required because we attach a persistent disk
+    branch: main
+    autoDeploy: true
+    buildCommand: npm install && npx prisma generate && npm run build
+    # Create/update the database tables and ensure the Super Admin account
+    # exists every time the service boots (both steps are safe to re-run).
+    startCommand: npx prisma db push && node prisma/seed.js && npm run start
+    healthCheckPath: /
+    disk:
+      name: hope-data
+      mountPath: /var/data
+      sizeGB: 5
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: hope-pharma-db
+          property: connectionString
+      - key: AUTH_SECRET
+        generateValue: true
+      - key: SUPER_ADMIN_EMAIL
+        sync: false # you type this in the Render dashboard
+      - key: SUPER_ADMIN_PASSWORD
+        sync: false # you type this in the Render dashboard
+      - key: SUPER_ADMIN_NAME
+        value: Super Admin
+      - key: OPENAI_API_KEY
+        sync: false # you paste your OpenAI key in the Render dashboard
+      - key: OPENAI_MODEL
+        value: gpt-4o-mini
+      - key: UPLOAD_DIR
+        value: /var/data/uploads

@@ -1,0 +1,184 @@
+// HOPE Pharma website — data model
+// NOTE: Roles/permissions use String (not enums) to keep the schema portable.
+// Production (Render) and local development both use PostgreSQL, so set
+// DATABASE_URL to a PostgreSQL connection string in every environment.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Company {
+  id           String    @id @default(cuid())
+  name         String
+  contactEmail String?
+  phone        String?
+  isActive     Boolean   @default(true)
+  users        User[]
+  products     Product[]
+  tickets      Ticket[]
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+}
+
+model User {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  passwordHash String
+  name         String
+  // SUPER_ADMIN | MANAGER | STAFF | CLIENT
+  role         String    @default("CLIENT")
+  // JSON array of permission keys (JSON string for portability)
+  permissions  String    @default("[]")
+  isActive     Boolean   @default(true)
+  companyId    String?
+  company      Company?  @relation(fields: [companyId], references: [id])
+  lastLoginAt  DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  auditLogs    AuditLog[]
+  products     Product[]           @relation("ProductCreatedBy")
+  regEvents    RegistrationEvent[] @relation("EventActor")
+  docRequests  DocumentRequest[]   @relation("DocRequestedBy")
+  uploadedDocs Document[]          @relation("DocUploadedBy")
+  ticketsCreated  Ticket[]        @relation("TicketCreatedBy")
+  ticketsAssigned Ticket[]        @relation("TicketAssignedTo")
+  ticketMessages  TicketMessage[] @relation("TicketMessageAuthor")
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  actorId   String?
+  actor     User?    @relation(fields: [actorId], references: [id])
+  action    String
+  target    String?
+  meta      String?
+  createdAt DateTime @default(now())
+}
+
+// A registration "project": one product a client wants registered in the UAE.
+model Product {
+  id              String         @id @default(cuid())
+  companyId       String
+  company         Company        @relation(fields: [companyId], references: [id])
+  createdById     String?
+  createdBy       User?          @relation("ProductCreatedBy", fields: [createdById], references: [id])
+  name            String
+  brandName       String?
+  manufacturer    String?
+  dosageForm      String?
+  strength        String?
+  countryOfOrigin String?
+  notes           String?
+  isArchived      Boolean        @default(false)
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+  registrations   Registration[]
+  documentRequests DocumentRequest[]
+  documents       Document[]
+}
+
+// One submission of a product to a specific authority/portal.
+model Registration {
+  id           String              @id @default(cuid())
+  productId    String
+  product      Product             @relation(fields: [productId], references: [id], onDelete: Cascade)
+  // MOHAP | EDE | DHA | CUSTOMS
+  portal       String
+  // DRAFT | DOCS_PENDING | SUBMITTED | UNDER_REVIEW | QUERIES_OPEN | APPROVED | REJECTED | ON_HOLD
+  status       String              @default("DRAFT")
+  referenceNo  String?
+  submittedAt  DateTime?
+  expectedDate DateTime?
+  updatedAt    DateTime            @updatedAt
+  events       RegistrationEvent[]
+
+  @@unique([productId, portal])
+}
+
+// Append-only timeline entry for a registration (who changed what, when).
+model RegistrationEvent {
+  id             String       @id @default(cuid())
+  registrationId String
+  registration   Registration @relation(fields: [registrationId], references: [id], onDelete: Cascade)
+  status         String
+  note           String?
+  actorId        String?
+  actor          User?        @relation("EventActor", fields: [actorId], references: [id])
+  createdAt      DateTime     @default(now())
+}
+
+// A document the team asks a client to provide for a product.
+model DocumentRequest {
+  id            String     @id @default(cuid())
+  productId     String
+  product       Product    @relation(fields: [productId], references: [id], onDelete: Cascade)
+  title         String
+  instructions  String?
+  // REQUESTED | UPLOADED | APPROVED | REJECTED
+  status        String     @default("REQUESTED")
+  dueDate       DateTime?
+  requestedById String?
+  requestedBy   User?      @relation("DocRequestedBy", fields: [requestedById], references: [id])
+  documents     Document[]
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+}
+
+// A file uploaded by a client (optionally fulfilling a DocumentRequest).
+model Document {
+  id           String           @id @default(cuid())
+  productId    String
+  product      Product          @relation(fields: [productId], references: [id], onDelete: Cascade)
+  requestId    String?
+  request      DocumentRequest? @relation(fields: [requestId], references: [id], onDelete: SetNull)
+  fileName     String
+  storedName   String
+  mimeType     String
+  size         Int
+  uploadedById String?
+  uploadedBy   User?            @relation("DocUploadedBy", fields: [uploadedById], references: [id])
+  // PENDING | APPROVED | REJECTED
+  reviewStatus String           @default("PENDING")
+  reviewNote   String?
+  createdAt    DateTime         @default(now())
+  updatedAt    DateTime         @updatedAt
+}
+
+// A support ticket / complaint a client raises; our team replies and can take it.
+model Ticket {
+  id           String          @id @default(cuid())
+  companyId    String
+  company      Company         @relation(fields: [companyId], references: [id])
+  createdById  String?
+  createdBy    User?           @relation("TicketCreatedBy", fields: [createdById], references: [id])
+  subject      String
+  // GENERAL | REGISTRATION | DOCUMENTS | BILLING | COMPLAINT | OTHER
+  category     String          @default("GENERAL")
+  // LOW | NORMAL | HIGH | URGENT
+  priority     String          @default("NORMAL")
+  // OPEN | IN_PROGRESS | WAITING_CLIENT | RESOLVED | CLOSED
+  status       String          @default("OPEN")
+  assignedToId String?
+  assignedTo   User?           @relation("TicketAssignedTo", fields: [assignedToId], references: [id])
+  messages     TicketMessage[]
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+}
+
+// A message on a ticket — from the client or from a team member.
+model TicketMessage {
+  id        String   @id @default(cuid())
+  ticketId  String
+  ticket    Ticket   @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  authorId  String?
+  author    User?    @relation("TicketMessageAuthor", fields: [authorId], references: [id])
+  body      String
+  // true when written by our team, false when written by the client
+  isStaff   Boolean  @default(false)
+  createdAt DateTime @default(now())
+}

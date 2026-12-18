@@ -1,0 +1,31 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --brand: #8e1d2b;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  @apply bg-white text-ink font-sans;
+}
+
+/* Section eyebrow label (e.g. "ABOUT US") */
+.eyebrow {
+  @apply text-xs font-bold uppercase tracking-[0.25em] text-brand;
+}
+
+/* Headings */
+.h-display {
+  @apply font-display font-extrabold tracking-tight text-ink;
+}
+
+::selection {
+  background: #8e1d2b;
+  color: #fff;
+}
