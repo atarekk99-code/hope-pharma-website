@@ -2,10 +2,8 @@ import Link from "next/link";
 import { Container, Eyebrow, Section, SectionTitle, NumberedCard } from "@/components/ui";
 import { expertise, portals, services, site } from "@/lib/site";
 
-const IMG = "https://coresg-normal.trae.ai/api/ide/v1/tool_text_to_image";
-
-const heroImg = `${IMG}?prompt=Modern%20Dubai%20skyline%20at%20dusk%2C%20Burj%20Khalifa%2C%20warm%20sunset%20sky%20turning%20deep%20blue%2C%20professional%20corporate%20architectural%20photography%2C%20cinematic%2C%20sharp%20detail&image_size=portrait_4_3`;
-const techImg = `${IMG}?prompt=Temperature%20monitoring%20dashboard%20on%20a%20screen%20inside%20a%20clean%20pharmaceutical%20cold%20storage%20warehouse%2C%20data%20charts%20and%20graphs%2C%20modern%20clinical%20lighting%2C%20professional%20photography&image_size=portrait_4_3`;
+const heroImg = "/hero-dubai.jpg";
+const techImg = "/cold-storage.jpg";
 
 export default function HomePage() {
   return (
