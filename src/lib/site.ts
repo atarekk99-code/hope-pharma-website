@@ -63,6 +63,7 @@ export const portals = [
   { code: "MOHAP", name: "Ministry of Health & Prevention", note: "Federal product registration" },
   { code: "EDE", name: "Emirates Drug Establishment", note: "Pharmaceutical establishment & licensing" },
   { code: "DHA", name: "Dubai Health Authority / Dubai MOH", note: "Emirate-level regulatory approvals" },
+  { code: "DM", name: "Dubai Municipality", note: "Municipal product registration & approvals" },
   { code: "Customs", name: "Customs & clearance", note: "Import, export & release approvals" },
 ];
 

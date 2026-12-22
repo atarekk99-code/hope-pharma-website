@@ -1,9 +1,10 @@
-export type PortalKey = "MOHAP" | "EDE" | "DHA" | "CUSTOMS";
+export type PortalKey = "MOHAP" | "EDE" | "DHA" | "DM" | "CUSTOMS";
 
 export const PORTALS: { key: PortalKey; label: string; short: string }[] = [
   { key: "MOHAP", label: "MOHAP", short: "MOHAP" },
   { key: "EDE", label: "EDE", short: "EDE" },
   { key: "DHA", label: "Dubai MOH / DHA", short: "DHA" },
+  { key: "DM", label: "Dubai Municipality", short: "DM" },
   { key: "CUSTOMS", label: "Customs & Clearance", short: "Customs" },
 ];
 

@@ -87,7 +87,7 @@ model Registration {
   id           String              @id @default(cuid())
   productId    String
   product      Product             @relation(fields: [productId], references: [id], onDelete: Cascade)
-  // MOHAP | EDE | DHA | CUSTOMS
+  // MOHAP | EDE | DHA | DM | CUSTOMS
   portal       String
   // DRAFT | DOCS_PENDING | SUBMITTED | UNDER_REVIEW | QUERIES_OPEN | APPROVED | REJECTED | ON_HOLD
   status       String              @default("DRAFT")
