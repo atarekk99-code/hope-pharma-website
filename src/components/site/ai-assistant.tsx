@@ -5,12 +5,13 @@ import { useEffect, useRef, useState } from "react";
 type Msg = { role: "user" | "assistant"; content: string };
 
 const GREETING =
-  "Hello! I'm the HOPE Pharma assistant. Ask me about our services, UAE registration (MOHAP, EDE, DHA) or how to get started.";
+  "Hello! I'm the HOPE Pharma assistant. Ask me about our services, UAE registration (MOHAP, EDE, DHA, Dubai Municipality) or how to get started.";
 
 const SUGGESTIONS = [
   "What services do you offer?",
   "How does product registration work?",
   "How can I contact your team?",
+  "How do I get started?",
 ];
 
 export function AiAssistant() {

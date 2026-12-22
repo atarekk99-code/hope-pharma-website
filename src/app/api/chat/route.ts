@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { OPENAI_MODEL, buildSystemPrompt, sanitizeMessages } from "@/lib/ai";
+import { localAnswer } from "@/lib/assistant";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -18,15 +19,26 @@ function rateLimited(key: string): boolean {
 }
 
 export async function POST(req: Request) {
-  const apiKey = process.env.OPENAI_API_KEY;
-  if (!apiKey) {
+  const body = await req.json().catch(() => null);
+  const messages = sanitizeMessages(body?.messages);
+  if (messages.length === 0 || messages[messages.length - 1].role !== "user") {
     return NextResponse.json(
-      {
-        error:
-          "The assistant is not configured yet. Please contact us and we'll help directly.",
-      },
-      { status: 503 }
+      { error: "Please type a message." },
+      { status: 400 }
     );
+  }
+
+  const apiKey = process.env.OPENAI_API_KEY;
+
+  // No API key configured: answer from the built-in, zero-cost knowledge base.
+  if (!apiKey) {
+    const lastUser = messages[messages.length - 1].content;
+    return new Response(localAnswer(lastUser), {
+      headers: {
+        "Content-Type": "text/plain; charset=utf-8",
+        "Cache-Control": "no-store",
+      },
+    });
   }
 
   const ip =
@@ -35,15 +47,6 @@ export async function POST(req: Request) {
     return NextResponse.json(
       { error: "You're sending messages too quickly. Please wait a moment." },
       { status: 429 }
-    );
-  }
-
-  const body = await req.json().catch(() => null);
-  const messages = sanitizeMessages(body?.messages);
-  if (messages.length === 0 || messages[messages.length - 1].role !== "user") {
-    return NextResponse.json(
-      { error: "Please type a message." },
-      { status: 400 }
     );
   }
 
