@@ -57,7 +57,7 @@ const TOPICS: Topic[] = [
     ],
     answer: `${CONTACT}\n\nOur office is at ${site.contact.addressLines.join(
       ", "
-    )}.`,
+    )}.\n\nFind us on the map: ${site.contact.mapUrl}`,
   },
   {
     keywords: [

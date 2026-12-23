@@ -80,11 +80,18 @@ export function SiteFooter() {
               </li>
             ))}
             <li className="pt-1 leading-relaxed">
-              {site.contact.addressLines.map((line) => (
-                <span key={line} className="block">
-                  {line}
-                </span>
-              ))}
+              <a
+                href={site.contact.mapUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition hover:text-white"
+              >
+                {site.contact.addressLines.map((line) => (
+                  <span key={line} className="block">
+                    {line}
+                  </span>
+                ))}
+              </a>
             </li>
           </ul>
         </div>

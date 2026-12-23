@@ -5,7 +5,12 @@ import { site } from "@/lib/site";
 export const metadata = { title: "Contact" };
 
 export default function ContactPage() {
-  const details = [
+  const details: {
+    label: string;
+    value: string;
+    href?: string;
+    hint?: string;
+  }[] = [
     {
       label: "Business enquiries",
       value: site.contact.email,
@@ -19,6 +24,8 @@ export default function ContactPage() {
     {
       label: "Location",
       value: site.contact.addressLines.join(", "),
+      href: site.contact.mapUrl,
+      hint: "Open in Google Maps",
     },
   ];
 
@@ -44,9 +51,20 @@ export default function ContactPage() {
                 {d.href ? (
                   <a
                     href={d.href}
+                    target={d.href.startsWith("http") ? "_blank" : undefined}
+                    rel={
+                      d.href.startsWith("http")
+                        ? "noopener noreferrer"
+                        : undefined
+                    }
                     className="mt-2 block text-lg font-semibold text-ink transition hover:text-brand"
                   >
                     {d.value}
+                    {d.hint ? (
+                      <span className="mt-1 block text-xs font-bold uppercase tracking-[0.15em] text-brand">
+                        {d.hint} ↗
+                      </span>
+                    ) : null}
                   </a>
                 ) : (
                   <p className="mt-2 text-lg font-semibold text-ink">
@@ -74,6 +92,20 @@ export default function ContactPage() {
               back to you shortly.
             </p>
             <ContactForm />
+          </div>
+        </Container>
+      </Section>
+
+      <Section className="pt-0">
+        <Container>
+          <div className="overflow-hidden rounded-2xl border border-ink/5 shadow-card">
+            <iframe
+              title="HOPE Pharma location on Google Maps"
+              src={site.contact.mapEmbedUrl}
+              className="h-[360px] w-full"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
           </div>
         </Container>
       </Section>

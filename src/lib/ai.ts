@@ -30,6 +30,7 @@ function knowledgeBase(): string {
     `- Email: ${site.contact.email}`,
     `- Phone: ${site.contact.phones.join(", ")}`,
     `- Address: ${site.contact.addressLines.join(", ")}`,
+    `- Map: ${site.contact.mapUrl}`,
     "",
     "Website: visitors can browse services, read about the team, and contact us.",
     "Clients can create an account in the Client Portal (/portal/register), track the live status of each product registration, upload requested documents, and open support tickets.",

@@ -8,11 +8,10 @@ export const site = {
   contact: {
     email: "bd@hope-pharma.com",
     phones: ["+971 4 558 9702", "+971 52 242 2474"],
-    addressLines: [
-      "DIC – Warsan 1 St – Morocco Cluster",
-      "Altay Avenue – Unit 17 – Al Khawaneej",
-      "Dubai, United Arab Emirates",
-    ],
+    mapUrl: "https://maps.app.goo.gl/YPDAwu92rwU7Cagx9",
+    mapEmbedUrl:
+      "https://www.google.com/maps?q=25.2305637,55.5515102&z=15&output=embed",
+    addressLines: ["Altay Avenue – Warehouse 17 – Al Khawaneej 2"],
   },
 };
 
