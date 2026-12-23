@@ -251,6 +251,59 @@ export default function HomePage() {
         </Container>
       </Section>
 
+      {/* ===== LOCATION ===== */}
+      <Section className="bg-mist">
+        <Container>
+          <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
+            <div>
+              <Eyebrow>Find us</Eyebrow>
+              <SectionTitle className="mt-3">
+                Visit our warehouse in Al Khawaneej
+              </SectionTitle>
+              <p className="mt-4 text-slatey">
+                {site.contact.addressLines.join(", ")}
+              </p>
+              <dl className="mt-6 space-y-2 text-sm">
+                <div className="flex gap-2">
+                  <dt className="font-semibold text-ink">Email</dt>
+                  <dd>
+                    <a
+                      href={`mailto:${site.contact.email}`}
+                      className="text-brand transition hover:underline"
+                    >
+                      {site.contact.email}
+                    </a>
+                  </dd>
+                </div>
+                <div className="flex gap-2">
+                  <dt className="font-semibold text-ink">Phone</dt>
+                  <dd className="text-slatey">
+                    {site.contact.phones.join("  ·  ")}
+                  </dd>
+                </div>
+              </dl>
+              <a
+                href={site.contact.mapUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-6 inline-flex rounded-lg bg-brand px-6 py-3 text-sm font-semibold text-white transition hover:bg-brand/90"
+              >
+                Get directions
+              </a>
+            </div>
+            <div className="overflow-hidden rounded-2xl border border-ink/5 shadow-card">
+              <iframe
+                title="HOPE Pharma location on Google Maps"
+                src={site.contact.mapEmbedUrl}
+                className="h-[340px] w-full"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              />
+            </div>
+          </div>
+        </Container>
+      </Section>
+
       {/* ===== CTA ===== */}
       <section className="bg-brand text-white">
         <Container className="flex flex-col items-start justify-between gap-8 py-16 md:flex-row md:items-center">

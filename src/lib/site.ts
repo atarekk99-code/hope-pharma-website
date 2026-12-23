@@ -10,7 +10,7 @@ export const site = {
     phones: ["+971 4 558 9702", "+971 52 242 2474"],
     mapUrl: "https://maps.app.goo.gl/YPDAwu92rwU7Cagx9",
     mapEmbedUrl:
-      "https://www.google.com/maps?q=25.2305637,55.5515102&z=15&output=embed",
+      "https://www.google.com/maps/embed?pb=!1m3!2m1!1s25.2305637,55.5515102!6i15",
     addressLines: ["Altay Avenue – Warehouse 17 – Al Khawaneej 2"],
   },
 };
