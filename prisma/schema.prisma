@@ -149,6 +149,22 @@ model Document {
   updatedAt    DateTime         @updatedAt
 }
 
+// A message the app composed for a client. Recorded every time so nothing is
+// lost while outgoing email is not configured, and kept as an audit trail once
+// a sending account is connected.
+model EmailLog {
+  id        String   @id @default(cuid())
+  to        String
+  subject   String
+  body      String
+  // SENT | SKIPPED | FAILED
+  status    String
+  error     String?
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+}
+
 // A support ticket / complaint a client raises; our team replies and can take it.
 model Ticket {
   id           String          @id @default(cuid())

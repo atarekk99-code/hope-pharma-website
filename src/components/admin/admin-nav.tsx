@@ -16,6 +16,8 @@ export const ADMIN_NAV: NavItem[] = [
   { href: "/admin/documents", label: "Documents", permission: "documents.view" },
   { href: "/admin/clients", label: "Clients", permission: "clients.view", soon: true },
   { href: "/admin/tickets", label: "Tickets", permission: "tickets.view" },
+  { href: "/admin/reports", label: "Reports", permission: "reports.view" },
+  { href: "/admin/emails", label: "Outbox", permission: "outbox.view" },
   { href: "/admin/users", label: "Users & Roles", permission: "users.manage" },
 ];
 

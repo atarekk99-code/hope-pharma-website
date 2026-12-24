@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Container, Eyebrow, Section, SectionTitle, NumberedCard } from "@/components/ui";
-import { expertise, portals, services, site } from "@/lib/site";
+import { certifications, expertise, portals, services, site } from "@/lib/site";
 
 const heroImg = "/hero-dubai.jpg";
 const techImg = "/cold-storage.jpg";
@@ -169,6 +169,47 @@ export default function HomePage() {
                     {s.summary}
                   </p>
                 </div>
+              </div>
+            ))}
+          </div>
+        </Container>
+      </Section>
+
+      {/* ===== STANDARDS / TRUST ===== */}
+      <Section className="bg-mist">
+        <Container>
+          <div className="max-w-2xl">
+            <Eyebrow>Built to standard</Eyebrow>
+            <SectionTitle>Compliance you can rely on.</SectionTitle>
+          </div>
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {certifications.map((c) => (
+              <div
+                key={c.title}
+                className="rounded-xl border border-ink/5 bg-white p-6 shadow-card"
+              >
+                <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-brand-soft text-brand">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M12 3l7 3v5c0 4.4-3 8.3-7 9.5-4-1.2-7-5.1-7-9.5V6l7-3z"
+                      stroke="currentColor"
+                      strokeWidth="1.8"
+                    />
+                    <path
+                      d="M9 12l2 2 4-4"
+                      stroke="currentColor"
+                      strokeWidth="1.8"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </span>
+                <h3 className="mt-4 font-display text-base font-bold text-ink">
+                  {c.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-slatey">
+                  {c.text}
+                </p>
               </div>
             ))}
           </div>

@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/auth";
 import { hasPermission } from "@/lib/permissions";
+import { notifyTicketReply } from "@/lib/notify";
 
 export async function POST(
   req: Request,
@@ -40,6 +41,9 @@ export async function POST(
       updatedAt: new Date(),
     },
   });
+
+  // Email the client team members (no-op when email is not configured).
+  await notifyTicketReply(ticket.id, text);
 
   return NextResponse.json({ ok: true });
 }

@@ -44,3 +44,29 @@ services:
         value: gpt-4o-mini
       - key: UPLOAD_DIR
         value: /var/data/uploads
+      # --- Email notifications (optional) ---
+      # Leave blank to keep email switched off (the app works fine without it).
+      # Preferred: send through the HOPE Pharma mailbox (SMTP) so mail arrives
+      # from "@hope-pharma.com" with the name "HOPE Pharma". Ask your mail host
+      # for the SMTP host/port and mailbox address + password, then type them in
+      # the Render dashboard.
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        sync: false
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: SMTP_SECURE
+        sync: false
+      # Fallback only: used when no SMTP_HOST is set.
+      - key: RESEND_API_KEY
+        sync: false
+      # The address recipients see. Defaults to "HOPE Pharma <gm@hope-pharma.com>".
+      - key: EMAIL_FROM
+        sync: false
+      # Base URL used to build links inside emails.
+      - key: APP_BASE_URL
+        value: https://hope-pharma.onrender.com
+

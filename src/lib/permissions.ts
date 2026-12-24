@@ -28,6 +28,7 @@ export const PERMISSIONS = [
   { key: "tickets.view", label: "View tickets", group: "Tickets" },
   { key: "tickets.manage", label: "Manage & resolve tickets", group: "Tickets" },
   { key: "reports.view", label: "View reports", group: "Reports" },
+  { key: "outbox.view", label: "View email outbox", group: "Administration" },
   { key: "users.manage", label: "Manage users & permissions", group: "Administration" },
 ] as const;
 

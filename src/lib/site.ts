@@ -20,7 +20,74 @@ export const nav = [
   { label: "About", href: "/about" },
   { label: "Services", href: "/services" },
   { label: "Team", href: "/team" },
+  { label: "FAQ", href: "/faq" },
   { label: "Contact", href: "/contact" },
+];
+
+/** Legal / trust pages linked from the footer. */
+export const legalNav = [
+  { label: "FAQ", href: "/faq" },
+  { label: "Privacy Policy", href: "/privacy" },
+  { label: "Terms of Service", href: "/terms" },
+];
+
+/** Short trust strip shown on the homepage. Grounded in our operations. */
+export const certifications = [
+  {
+    title: "EDE-approved warehousing",
+    text: "Our pharmaceutical warehouses operate under the approval and supervision of the Emirates Drug Establishment (EDE).",
+  },
+  {
+    title: "Environmental monitoring",
+    text: "Continuous temperature and humidity monitoring with excursion alerts across all storage areas.",
+  },
+  {
+    title: "Thermal mapping",
+    text: "Mapped and qualified storage zones with documented mapping studies for audit-ready records.",
+  },
+  {
+    title: "Secure document handling",
+    text: "Regulatory dossiers and client documents stored privately, access-controlled and company-isolated.",
+  },
+];
+
+export const faq = [
+  {
+    q: "What does HOPE Pharma do?",
+    a: "We are a UAE-based pharmaceutical services company. We support healthcare businesses with product registration across UAE authorities, pharmaceutical warehousing and third-party logistics (3PL), including shipping and customs clearance.",
+  },
+  {
+    q: "Which UAE authorities do you register products with?",
+    a: "We support submissions and follow-up with MOHAP (Ministry of Health & Prevention), the Emirates Drug Establishment (EDE), Dubai health authorities (Dubai MOH / DHA) and Dubai Municipality, as well as customs clearance for import and export.",
+  },
+  {
+    q: "How does the registration process work?",
+    a: "You share your product and dossier details, we prepare and submit to the relevant authorities, and then track each submission through review, any authority queries and final approval. Every status change is visible in your client portal so you never need to call for an update.",
+  },
+  {
+    q: "Can I track my product status online?",
+    a: "Yes. Once you have a client account you can sign in to the portal to see live status per authority — MOHAP, EDE, DHA, Dubai Municipality and customs — along with a progress view and full activity history.",
+  },
+  {
+    q: "What documents will you ask me for?",
+    a: "It depends on the product and the authority. Typical items include the product dossier, certificates of analysis, manufacturer and GMP documentation, and packaging artwork. Your team will request exactly what is needed inside the portal, and you can upload files directly there.",
+  },
+  {
+    q: "Do you provide warehousing and logistics?",
+    a: "Yes. We operate EDE-approved pharmaceutical warehousing with environmental monitoring and thermal mapping, and we coordinate 3PL, shipping and customs clearance to keep your products moving without delay.",
+  },
+  {
+    q: "How do I create a client account?",
+    a: "Use the 'Client Portal' button and choose 'Create an account'. Registration is quick and free, and your account is isolated to your own company — you only ever see your own data.",
+  },
+  {
+    q: "How do I contact your team?",
+    a: "Email bd@hope-pharma.com or call +971 4 558 9702. You can also raise a ticket from your portal for anything related to a registration, document or invoice, and we will respond there.",
+  },
+  {
+    q: "How is my data protected?",
+    a: "Accounts are protected by encrypted passwords, and every record is scoped to your own company so no other client can access it. Uploaded files are stored privately and served only through authenticated links. See our Privacy Policy for details.",
+  },
 ];
 
 export const services = [

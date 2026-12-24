@@ -3,6 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/auth";
 import { hasPermission } from "@/lib/permissions";
 import { STATUSES } from "@/lib/registrations";
+import { notifyRegistrationStatus } from "@/lib/notify";
 
 const STATUS_KEYS = STATUSES.map((s) => s.key);
 
@@ -67,6 +68,11 @@ export async function PATCH(
     }
     return r;
   });
+
+  // Let the client know something changed (no-op when email is not configured).
+  if (statusChanged) {
+    await notifyRegistrationStatus(registration.id, note);
+  }
 
   return NextResponse.json({ ok: true, registration: updated });
 }

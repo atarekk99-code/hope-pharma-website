@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/auth";
 import { hasPermission } from "@/lib/permissions";
+import { notifyDocumentRequest } from "@/lib/notify";
 
 export async function POST(req: Request) {
   const me = await getCurrentUser();
@@ -40,6 +41,9 @@ export async function POST(req: Request) {
     data: { productId, title, instructions, dueDate, requestedById: me.id },
     select: { id: true },
   });
+
+  // Email the client so they know what to upload (no-op without email config).
+  await notifyDocumentRequest(request.id);
 
   return NextResponse.json({ ok: true, request });
 }

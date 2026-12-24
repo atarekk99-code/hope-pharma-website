@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { nav, services, site } from "@/lib/site";
+import { legalNav, nav, services, site } from "@/lib/site";
 import { Logo } from "@/components/logo";
 
 export function SiteFooter() {
@@ -98,11 +98,21 @@ export function SiteFooter() {
       </div>
 
       <div className="border-t border-white/10">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-6 py-5 text-xs text-white/50 sm:flex-row">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 py-5 text-xs text-white/50 sm:flex-row">
           <p>
             © {year} {site.legalName}. All rights reserved.
           </p>
-          <p>{site.tagline}</p>
+          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+            {legalNav.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="transition hover:text-white"
+              >
+                {item.label}
+              </Link>
+            ))}
+          </div>
         </div>
       </div>
     </footer>

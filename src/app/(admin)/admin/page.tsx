@@ -6,10 +6,11 @@ import { effectivePermissions, hasPermission } from "@/lib/permissions";
 export const metadata = { title: "Dashboard" };
 
 const MODULES = [
-  { key: "registrations.view", href: "/admin/registrations", title: "Registrations", desc: "Live MOHAP, EDE and DHA submission status per product." },
+  { key: "registrations.view", href: "/admin/registrations", title: "Registrations", desc: "Live MOHAP, EDE, DHA, Dubai Municipality and customs status per product." },
   { key: "documents.view", href: "/admin/documents", title: "Documents", desc: "Request and review client uploads." },
   { key: "clients.view", href: "/admin/clients", title: "Clients", desc: "Companies and their contacts.", soon: true },
   { key: "tickets.view", href: "/admin/tickets", title: "Tickets", desc: "Support requests and complaints." },
+  { key: "reports.view", href: "/admin/reports", title: "Reports & analytics", desc: "Approval rates, trends and CSV exports." },
 ];
 
 export default async function AdminDashboardPage() {

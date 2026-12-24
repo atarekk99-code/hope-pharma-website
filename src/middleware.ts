@@ -8,7 +8,10 @@ export async function middleware(req: NextRequest) {
   const session = await verifySession(token);
 
   const isAuthPage =
-    pathname === "/portal/login" || pathname === "/portal/register";
+    pathname === "/portal/login" ||
+    pathname === "/portal/register" ||
+    pathname === "/portal/forgot" ||
+    pathname === "/portal/reset";
   const isAdminArea = pathname.startsWith("/admin");
   const isPortalArea = pathname.startsWith("/portal") && !isAuthPage;
 

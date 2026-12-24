@@ -2,6 +2,10 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { hashPassword } from "@/lib/auth";
 import { signSession, COOKIE_NAME, cookieOptions } from "@/lib/session";
+import { notifyWelcome } from "@/lib/notify";
+
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
 
 const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
@@ -65,6 +69,14 @@ export async function POST(req: Request) {
       passwordHash: await hashPassword(password),
       companyId: company.id,
     },
+  });
+
+  // Welcome the new client and confirm the account (no-op without email
+  // configured — the message is still saved to the admin Outbox).
+  await notifyWelcome({
+    name: user.name,
+    email: user.email,
+    companyName: company.name,
   });
 
   const token = await signSession({
