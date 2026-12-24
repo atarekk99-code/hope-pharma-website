@@ -80,9 +80,16 @@ function escapeHtml(value: string): string {
 }
 
 export function textToHtml(text: string): string {
-  return `<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#1B1B1B">${escapeHtml(
-    text
-  ).replace(/\n/g, "<br/>")}</div>`;
+  const logo = `${appBaseUrl()}/hope-pharma-mark.png`;
+  const body = escapeHtml(text).replace(/\n/g, "<br/>");
+  return [
+    `<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#1B1B1B">`,
+    `<div style="padding-bottom:16px;margin-bottom:20px;border-bottom:1px solid #E5E7EB">`,
+    `<img src="${logo}" alt="HOPE Pharma" width="64" height="64" style="display:block;width:64px;height:64px;border:0;outline:none;text-decoration:none" />`,
+    `</div>`,
+    `<div>${body}</div>`,
+    `</div>`,
+  ].join("");
 }
 
 function fromAddress(): string {
